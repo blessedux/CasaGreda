@@ -1,0 +1,78 @@
+.landing {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  margin: 0;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--cg-bg);
+  background-image: url("/images/rooms/casagredawallpaper1.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.ctaLayer {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 2fr 1fr;
+  padding-inline: var(--cg-space-lg);
+}
+
+/* Bottom third of the viewport: CTA vertically centered in that band */
+.ctaBand {
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: clamp(var(--cg-space-lg), 5vh, var(--cg-space-3xl));
+}
+
+.enterStore {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f5f0e8;
+  text-decoration: none;
+  text-align: center;
+  text-shadow:
+    0 0 32px rgba(15, 14, 13, 0.85),
+    0 2px 12px rgba(15, 14, 13, 0.9),
+    0 1px 2px rgba(0, 0, 0, 0.5);
+  transition: color var(--cg-transition-fast), letter-spacing var(--cg-transition-fast);
+}
+
+.enterStore:hover {
+  color: var(--cg-accent);
+  letter-spacing: 0.14em;
+}
+
+.enterStore:focus-visible {
+  outline: 2px solid var(--cg-accent);
+  outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enterStore {
+    transition: none;
+  }
+
+  .enterStore:hover {
+    letter-spacing: 0.12em;
+  }
+}

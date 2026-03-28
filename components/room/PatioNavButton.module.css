@@ -1,0 +1,98 @@
+/*
+ * Same 12×10vh cell system as LayoutDebugGrid (C5 = column C, row 5).
+ * Viewport-fixed anchor like a placed overlay control (cf. landing CTA grid alignment).
+ */
+.patioLink {
+  position: fixed;
+  left: calc((2 + 0.5) * 100vw / 12);
+  top: calc((4 + 0.5) * 10vh);
+  transform: translate(-50%, -50%);
+  z-index: 25;
+  display: inline-flex;
+  text-decoration: none;
+  color: var(--cg-fg);
+}
+
+.patioInner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  height: 48px;
+  max-width: 48px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(15, 14, 13, 0.82);
+  border: 1px solid var(--cg-border);
+  box-shadow: var(--cg-elev-2);
+  backdrop-filter: blur(10px);
+  transition:
+    max-width var(--cg-transition-normal) ease-out,
+    gap var(--cg-transition-normal) ease-out,
+    border-color var(--cg-transition-fast);
+}
+
+.patioLink:hover .patioInner,
+.patioLink:focus-visible .patioInner {
+  max-width: 220px;
+  gap: var(--cg-space-sm);
+  border-color: var(--cg-accent);
+}
+
+.arrowWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.arrow {
+  width: 22px;
+  height: 22px;
+  color: var(--cg-accent);
+}
+
+.label {
+  flex-shrink: 0;
+  padding-right: var(--cg-space-md);
+  font-size: var(--cg-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cg-fg);
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity var(--cg-transition-fast) ease-out;
+}
+
+.patioLink:hover .label,
+.patioLink:focus-visible .label {
+  opacity: 1;
+  transition-delay: 0.06s;
+}
+
+.patioLink:focus-visible {
+  outline: none;
+}
+
+.patioLink:focus-visible .patioInner {
+  outline: 2px solid var(--cg-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patioInner {
+    transition: none;
+  }
+
+  .label {
+    transition: none;
+  }
+
+  .patioLink:hover .label,
+  .patioLink:focus-visible .label {
+    transition-delay: 0s;
+  }
+}

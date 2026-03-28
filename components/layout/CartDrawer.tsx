@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from "react"
 import { Button } from "../../design-system"
+import btnStyles from "../../design-system/primitives/Button.module.css"
 import { formatPrice } from "../../lib/pricing"
+import { everShopCartUrl } from "../../lib/evershop/urls"
 import { removeItemFromCart, updateItemQuantity } from "../../app/actions/cart"
 import type { Cart } from "../../lib/cart"
 import type { Dictionary } from "../../lib/i18n"
@@ -19,6 +21,7 @@ interface CartDrawerProps {
 export default function CartDrawer({ isOpen, onClose, initialCart, dictionary, locale }: CartDrawerProps) {
   const [cart, setCart] = useState(initialCart)
   const [isUpdating, setIsUpdating] = useState<string | null>(null)
+  const everShopCart = everShopCartUrl()
 
   const t = (key: string): string => {
     const keys = key.split(".")
@@ -200,9 +203,20 @@ export default function CartDrawer({ isOpen, onClose, initialCart, dictionary, l
                   <span className={styles.totalPrice}>{formatPrice(cart.totalPrice, locale)}</span>
                 </div>
 
-                <Button size="lg" className={styles.checkoutButton}>
-                  {t("cart.checkout")}
-                </Button>
+                {everShopCart ? (
+                  <a
+                    href={everShopCart}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${btnStyles.button} ${btnStyles.primary} ${btnStyles.lg} ${styles.checkoutButton}`}
+                  >
+                    {t("cart.checkoutOnStore")}
+                  </a>
+                ) : (
+                  <Button size="lg" className={styles.checkoutButton}>
+                    {t("cart.checkout")}
+                  </Button>
+                )}
               </div>
             </>
           )}

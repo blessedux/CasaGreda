@@ -48,7 +48,7 @@ products:
         savings: 32000
     stock: 42
     featured: true
-    room_tags: ["comedor", "regalos"]
+    room_tags: ["taller", "regalos"]
     shipping_notes: "Entrega en RM con empaque protector premium"
     lead_time_days: 3
     artisan: "Taller Ancestral Melipilla"
@@ -91,7 +91,7 @@ products:
         unit_price: 10000
         savings: 8000
     stock: 28
-    room_tags: ["comedor", "cocina"]
+    room_tags: ["taller", "cocina"]
     lead_time_days: 2
 
   - id: "taza-greda-cafe"
@@ -210,7 +210,7 @@ products:
         savings: 3000
     stock: 12
     featured: true
-    room_tags: ["comedor", "regalos"]
+    room_tags: ["taller", "regalos"]
     lead_time_days: 7
     includes:
       - "1 Plato extendido"

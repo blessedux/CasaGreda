@@ -4,11 +4,10 @@ import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
-import { getDictionary, getLocaleFromHeaders } from "../lib/i18n"
-import { getCartFromCookies } from "../lib/cart"
+import { getLocaleFromHeaders } from "../lib/i18n"
 import { headers } from "next/headers"
-import SiteHeader from "../components/layout/SiteHeader"
 import "../design-system/globals.css"
+import { LayoutDebugGrid } from "../components/dev/LayoutDebugGrid"
 
 export const metadata: Metadata = {
   title: "Casa Greda - Tradición en tu mesa",
@@ -23,12 +22,11 @@ export default async function RootLayout({
 }>) {
   const headersList = headers()
   const locale = getLocaleFromHeaders(headersList)
-  const dict = await getDictionary(locale)
-  const cart = getCartFromCookies()
 
   return (
-    <html lang="es" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang={locale === "en" ? "en" : "es"} className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="font-sans">
+        <LayoutDebugGrid />
         <Suspense fallback={null}>{children}</Suspense>
         <Analytics />
       </body>

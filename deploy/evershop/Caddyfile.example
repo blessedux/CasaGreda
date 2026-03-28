@@ -1,0 +1,10 @@
+# Example: TLS reverse proxy on the Docker host.
+# Install Caddy, replace tienda.example.com with your store hostname, then:
+#   sudo cp Caddyfile.example /etc/caddy/Caddyfile
+#   sudo systemctl reload caddy
+#
+# EverShop listens on 127.0.0.1:3000 (see docker-compose.yml ports).
+
+tienda.example.com {
+	reverse_proxy 127.0.0.1:3000
+}

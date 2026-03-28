@@ -21,6 +21,10 @@ export async function getDictionary(locale: Locale): Promise<Dictionary> {
 }
 
 export function getLocaleFromHeaders(headers: Headers): Locale {
+  const cookieHeader = headers.get("cookie")
+  const fromCookie = getLocaleFromCookie(cookieHeader)
+  if (fromCookie) return fromCookie
+
   const acceptLanguage = headers.get("accept-language") || ""
 
   if (acceptLanguage.includes("en")) {

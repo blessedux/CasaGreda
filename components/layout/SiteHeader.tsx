@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { Button } from "../../design-system"
 import CartDrawer from "./CartDrawer"
+import LocaleCurrencyToggle from "./LocaleCurrencyToggle"
 import type { Cart } from "../../lib/cart"
 import type { Dictionary } from "../../lib/i18n"
 import styles from "./SiteHeader.module.css"
@@ -37,8 +38,11 @@ export default function SiteHeader({ cart, dictionary, locale }: SiteHeaderProps
           </Link>
 
           <nav className={styles.nav}>
-            <Link href="/rooms/comedor" className={styles.navLink}>
-              {t("rooms.comedor")}
+            <Link href="/tienda" className={styles.navLink}>
+              {t("nav.tienda")}
+            </Link>
+            <Link href="/rooms/taller" className={styles.navLink}>
+              {t("rooms.taller")}
             </Link>
             <Link href="/rooms/cocina" className={styles.navLink}>
               {t("rooms.cocina")}
@@ -52,6 +56,14 @@ export default function SiteHeader({ cart, dictionary, locale }: SiteHeaderProps
           </nav>
 
           <div className={styles.actions}>
+            <LocaleCurrencyToggle
+              locale={locale}
+              labels={{
+                group: t("nav.localeCurrency"),
+                chile: t("nav.localeChileClp"),
+                us: t("nav.localeUsUsd"),
+              }}
+            />
             <Button
               variant="ghost"
               size="sm"

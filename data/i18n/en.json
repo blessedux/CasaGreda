@@ -6,7 +6,11 @@
   "nav": {
     "rooms": "Rooms",
     "cart": "Cart",
-    "menu": "Menu"
+    "menu": "Menu",
+    "tienda": "Shop",
+    "localeCurrency": "Language and currency",
+    "localeChileClp": "Spanish and Chilean peso (CLP)",
+    "localeUsUsd": "English and US dollar (USD)"
   },
   "hero": {
     "headline": "Clay pieces, forged by fire.",
@@ -14,10 +18,11 @@
     "cta": "Explore Rooms"
   },
   "rooms": {
-    "comedor": "Dining Room",
+    "taller": "Workshop",
     "cocina": "Kitchen",
     "rituales": "Rituals",
-    "regalos": "Gifts"
+    "regalos": "Gifts",
+    "patioNav": "Patio"
   },
   "product": {
     "addToCart": "Add to cart",
@@ -30,13 +35,15 @@
     "units": "units",
     "unitPrice": "Unit price",
     "total": "Total",
-    "heatSafe": "Oven safe"
+    "heatSafe": "Oven safe",
+    "heritage": "Heritage and craft"
   },
   "cart": {
     "empty": "Your cart is empty",
     "checkout": "Checkout",
     "shipping": "Shipping",
-    "packagingPromise": "Premium protective packaging. Your piece arrives safely."
+    "packagingPromise": "Premium protective packaging. Your piece arrives safely.",
+    "checkoutOnStore": "Open cart (EverShop)"
   },
   "common": {
     "loading": "Loading...",

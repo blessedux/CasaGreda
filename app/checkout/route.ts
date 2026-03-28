@@ -1,9 +1,21 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { getCartFromCookies, clearCart } from "../../lib/cart"
 import { cookies } from "next/headers"
+import { isEverShopStoreConfigured } from "../../lib/evershop/config"
 
-// Mock Stripe integration - replace with real Stripe when ready
+// Mock checkout when EverShop is not configured. With EverShop, checkout happens on the store host.
 export async function POST(request: NextRequest) {
+  if (isEverShopStoreConfigured()) {
+    return NextResponse.json(
+      {
+        error: "Checkout is handled by EverShop",
+        message: "Completa tu compra en la tienda en línea (carrito EverShop).",
+        everShopCheckout: true,
+      },
+      { status: 410 },
+    )
+  }
+
   try {
     const cart = getCartFromCookies()
 

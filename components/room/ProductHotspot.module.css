@@ -1,7 +1,16 @@
+/* No transform here — it would create a containing block and break `position: fixed` on the card. */
 .hotspot {
   position: absolute;
   z-index: 3;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.hotspotDotWrap {
+  position: absolute;
   transform: translate(-50%, -50%);
+  pointer-events: auto;
   cursor: pointer;
 }
 
@@ -9,7 +18,7 @@
   position: relative;
   width: 24px;
   height: 24px;
-  transition: all var(--cg-transition-fast);
+  transition: opacity var(--cg-transition-fast);
 }
 
 .pulse {
@@ -40,31 +49,57 @@
 .indicator.active .pulse {
   animation-play-state: paused;
   opacity: 1;
-  transform: scale(1.2);
 }
 
 .indicator.active .dot {
   background-color: var(--cg-fg);
-  transform: translate(-50%, -50%) scale(1.1);
+  transform: translate(-50%, -50%);
 }
 
-.productCard {
-  position: absolute;
-  top: -20px;
-  left: 30px;
-  width: 280px;
-  background: rgba(15, 14, 13, 0.95);
+/* Viewport-clamped fixed layer so the card stays on screen and hover survives the gap from dot → panel */
+.productCardFixed {
+  position: fixed;
+  z-index: calc(var(--cg-z-modal) + 2);
+  pointer-events: auto;
+  max-height: min(520px, calc(100vh - 32px));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: rgba(15, 14, 13, 0.97);
   backdrop-filter: blur(12px);
   border: 1px solid var(--cg-border);
   border-radius: var(--cg-radius);
-  box-shadow: var(--cg-elev-2);
-  overflow: hidden;
-  animation: slideIn var(--cg-transition-normal) ease-out;
+  box-shadow: var(--cg-elev-3);
+  animation: cardFadeIn var(--cg-transition-normal) ease-out;
+}
+
+.productCardFixed .cardContent {
+  overflow-y: auto;
+  max-height: min(520px, calc(100vh - 32px));
 }
 
 .cardContent {
   display: flex;
   flex-direction: column;
+}
+
+.productImageLink {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--cg-radius) var(--cg-radius) 0 0;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+}
+
+.productImageLink:focus-visible {
+  outline: 2px solid var(--cg-accent);
+  outline-offset: -2px;
+}
+
+.productImageLink:hover img {
+  opacity: 0.92;
 }
 
 .productImage {
@@ -77,6 +112,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: opacity var(--cg-transition-fast);
 }
 
 .productInfo {
@@ -130,61 +166,57 @@
   border: 1px solid var(--cg-border);
 }
 
-.viewButton {
+.addToCartButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   padding: var(--cg-space-sm) var(--cg-space-md);
+  margin: 0;
+  border: none;
   background-color: var(--cg-accent);
   color: var(--cg-bg);
-  text-decoration: none;
+  font: inherit;
   font-size: var(--cg-text-sm);
   font-weight: 500;
   border-radius: var(--cg-radius-sm);
-  transition: all var(--cg-transition-fast);
+  cursor: pointer;
+  transition: background-color var(--cg-transition-fast), transform var(--cg-transition-fast),
+    box-shadow var(--cg-transition-fast);
 }
 
-.viewButton:hover {
+.addToCartButton:hover:not(:disabled) {
   background-color: #d4b59a;
   transform: translateY(-1px);
   box-shadow: var(--cg-elev-1);
 }
 
+.addToCartButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 /* Animations */
 @keyframes pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.6;
+  0%,
+  100% {
+    opacity: 0.55;
   }
   50% {
-    transform: scale(1.2);
-    opacity: 0.3;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 0.6;
+    opacity: 0.2;
   }
 }
 
-@keyframes slideIn {
+@keyframes cardFadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
   }
 }
 
-/* Responsive positioning */
 @media (max-width: 768px) {
-  .productCard {
-    width: 240px;
-    left: -120px; /* Center on mobile */
-  }
-
   .productInfo {
     padding: var(--cg-space-md);
   }
@@ -200,16 +232,15 @@
     animation: none;
   }
 
-  .productCard {
+  .productCardFixed {
     animation: none;
   }
 
-  .indicator.active .pulse,
   .indicator.active .dot {
-    transform: none;
+    transform: translate(-50%, -50%);
   }
 
-  .viewButton:hover {
+  .addToCartButton:hover:not(:disabled) {
     transform: none;
   }
 }

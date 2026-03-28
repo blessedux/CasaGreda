@@ -99,6 +99,26 @@
   margin-bottom: var(--cg-space-sm);
 }
 
+.narrativeSection .detailTitle {
+  color: var(--cg-accent);
+  letter-spacing: 0.02em;
+}
+
+.narrativeBody {
+  margin: 0;
+}
+
+.narrativeParagraph {
+  font-size: var(--cg-text-base);
+  color: var(--cg-muted);
+  line-height: var(--cg-leading-relaxed);
+  margin: 0 0 var(--cg-space-md);
+}
+
+.narrativeParagraph:last-child {
+  margin-bottom: 0;
+}
+
 .materialsList {
   display: flex;
   flex-wrap: wrap;

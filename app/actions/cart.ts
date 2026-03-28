@@ -28,6 +28,10 @@ export async function addItemToCart(item: Omit<CartItem, "total">) {
     cookieStore.set(CART_COOKIE_NAME, JSON.stringify(updatedCart), CART_COOKIE_OPTIONS)
 
     revalidatePath("/")
+    revalidatePath("/rooms/taller")
+    revalidatePath("/rooms/cocina")
+    revalidatePath("/rooms/rituales")
+    revalidatePath("/rooms/regalos")
 
     return { success: true, cart: updatedCart }
   } catch (error) {

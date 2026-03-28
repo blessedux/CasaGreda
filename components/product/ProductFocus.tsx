@@ -31,6 +31,8 @@ export default function ProductFocus({ product, dictionary, locale }: ProductFoc
 
   const productTitle = locale === "en" && product.title.en ? product.title.en : product.title.es
   const productSubtitle = locale === "en" && product.subtitle?.en ? product.subtitle.en : product.subtitle?.es
+  const productNarrative =
+    product.narrative && (locale === "en" && product.narrative.en ? product.narrative.en : product.narrative.es)
 
   useEffect(() => {
     setIsLoaded(true)
@@ -79,6 +81,19 @@ export default function ProductFocus({ product, dictionary, locale }: ProductFoc
 
           {/* Product Details */}
           <div className={styles.productDetails}>
+            {productNarrative && (
+              <section className={`${styles.detailSection} ${styles.narrativeSection}`}>
+                <h3 className={styles.detailTitle}>{t("product.heritage")}</h3>
+                <div className={styles.narrativeBody}>
+                  {productNarrative.split("\n\n").map((para, i) => (
+                    <p key={i} className={styles.narrativeParagraph}>
+                      {para}
+                    </p>
+                  ))}
+                </div>
+              </section>
+            )}
+
             <section className={styles.detailSection}>
               <h3 className={styles.detailTitle}>{t("product.materials")}</h3>
               <div className={styles.materialsList}>

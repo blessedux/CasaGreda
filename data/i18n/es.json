@@ -6,7 +6,11 @@
   "nav": {
     "rooms": "Salas",
     "cart": "Carrito",
-    "menu": "Menú"
+    "menu": "Menú",
+    "tienda": "Tienda",
+    "localeCurrency": "Idioma y moneda",
+    "localeChileClp": "Español y peso chileno (CLP)",
+    "localeUsUsd": "Inglés y dólar (USD)"
   },
   "hero": {
     "headline": "Piezas de greda, forjadas por fuego.",
@@ -14,11 +18,12 @@
     "cta": "Explorar Salas"
   },
   "rooms": {
-    "comedor": "Comedor",
+    "taller": "Taller",
     "cocina": "Cocina",
     "rituales": "Rituales",
     "regalos": "Regalos",
-    "backToRooms": "Volver a Salas"
+    "backToRooms": "Volver a Salas",
+    "patioNav": "Patio"
   },
   "product": {
     "addToCart": "Añadir al carrito",
@@ -41,7 +46,8 @@
     "savings": "Ahorras",
     "priceBreakdown": "Precios por cantidad",
     "gallery": "Galería",
-    "specifications": "Especificaciones"
+    "specifications": "Especificaciones",
+    "heritage": "Tradición y oficio"
   },
   "cart": {
     "empty": "Tu carrito está vacío",
@@ -55,7 +61,8 @@
     "update": "Actualizar",
     "subtotal": "Subtotal",
     "total": "Total",
-    "continueShopping": "Seguir comprando"
+    "continueShopping": "Seguir comprando",
+    "checkoutOnStore": "Ir al carrito (EverShop)"
   },
   "checkout": {
     "title": "Finalizar Compra",

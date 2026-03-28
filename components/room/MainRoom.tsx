@@ -13,11 +13,11 @@ interface MainRoomProps {
 
 const rooms = [
   {
-    id: "comedor",
-    titleKey: "comedor",
-    image: "/images/rooms/comedor.jpg",
-    description: "Piezas que dan peso y calidez a tu mesa.",
-    descriptionEn: "Pieces that bring weight and warmth to your table.",
+    id: "taller",
+    titleKey: "taller",
+    image: "/images/rooms/Casagreda_background1.png",
+    description: "Greda, textiles y oficio en el taller.",
+    descriptionEn: "Clay, textiles, and craft in the workshop.",
   },
   {
     id: "cocina",
